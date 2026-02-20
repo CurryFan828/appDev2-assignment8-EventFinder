@@ -76,22 +76,27 @@
 }
 
 .ticket-button {
-  padding: 16px 40px;
   background-color: #27ae60;
   color: white;
-  text-decoration: none;
-  border-radius: 8px;
-  font-size: 18px;
-  font-weight: 600;
+  border: none;
 }
 
 .back-button {
-  padding: 16px 40px;
   background-color: white;
   color: #3498db;
-  text-decoration: none;
-  border: 2px solid #3498db;
-  border-radius: 8px;
-  font-size: 18px;
+  border: 0.125rem solid #3498db; /* 2px → 0.125rem */
+}
+
+.ticket-button,
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+  padding: 0.65rem 1.25rem;     /* matches EventCard buttons */
+  min-height: 2.75rem;          /* ensures 44px touch target */
+  border-radius: 0.25rem;
+  font-size: 0.875rem;          /* same as EventCard */
   font-weight: 600;
+  text-decoration: none;
 }

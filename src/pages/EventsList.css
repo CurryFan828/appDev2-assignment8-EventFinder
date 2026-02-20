@@ -1,62 +1,98 @@
 .events-page {
-  padding: 40px;
-  max-width: 1400px;
+  padding: 2.5rem;          /* 40px */
+  max-width: 87.5rem;       /* 1400px */
   margin: 0 auto;
 }
 
 .loading {
   text-align: center;
-  padding: 100px 0;
-  font-size: 24px;
+  padding: 6.25rem 0;       /* 100px */
+  font-size: 1.5rem;        /* 24px */
   color: #666;
 }
 
 .page-header {
-  margin-bottom: 40px;
+  margin-bottom: 2.5rem;    /* 40px */
 }
 
 .page-header h1 {
-  font-size: 42px;
+  font-size: 2.625rem;      /* 42px */
   color: #2c3e50;
-  margin-bottom: 10px;
+  margin-bottom: 0.625rem;  /* 10px */
 }
 
 .page-header p {
-  font-size: 18px;
+  font-size: 1.125rem;      /* 18px */
   color: #666;
 }
 
 .events-container {
   display: flex;
-  gap: 40px;
+  flex-direction: column;   /* stack everything vertically */
+  gap: 1.5rem;
 }
 
 .sidebar {
-  width: 280px;
-  flex-shrink: 0;
+  width: 100%;              /* full width on mobile */
 }
 
 .filter-section {
   background-color: white;
-  padding: 25px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 1.5625rem;       /* 25px */
+  border-radius: 0.5rem;    /* 8px */
+  box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,0.1);
 }
 
 .filter-section h2 {
-  font-size: 24px;
-  margin-bottom: 15px;
+  font-size: 1.5rem;        /* 24px */
+  margin-bottom: 0.9375rem; /* 15px */
   color: #2c3e50;
 }
 
 .filter-note {
-  font-size: 14px;
+  font-size: 0.875rem;      /* 14px */
   color: #999;
 }
 
 .events-grid {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
+  display: flex;            /* switch from grid → flex */
+  flex-direction: column;   /* single column cards */
+  gap: 1.25rem;
+}
+
+/* Responsive breakpoint for tablets and up */
+@media (min-width: 48rem) {   /* 768px */
+  .events-container {
+    flex-direction: row;      /* sidebar + grid side-by-side */
+    align-items: flex-start;
+  }
+
+  .sidebar {
+    width: 18rem;             /* fixed-ish but responsive */
+  }
+
+  .events-grid {
+    flex-direction: row;      /* allow wrapping into columns */
+    flex-wrap: wrap;
+  }
+
+  .events-grid > * {
+    flex-basis: calc(50% - 0.75rem);  /* 2 cards per row */
+  }
+}
+
+/* Responsive breakpoint for desktops */
+@media (min-width: 64rem) {   /* 1024px */
+  .events-container {
+    flex-direction: row;
+    gap: 2.5rem;              /* more breathing room */
+  }
+
+  .sidebar {
+    width: 20rem;             /* slightly wider for desktop */
+  }
+
+  .events-grid > * {
+    flex-basis: calc(50% - 1rem);  /* clean 2-column layout */
+  }
 }
